@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f2f2f2;
+        }
+
+        header {
+            background: #007bff;
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            background: #333;
+            padding: 10px;
+        }
+
+        nav a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #aaa;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Bus Management System</h1>
+</header>
+
+<nav>
+    <a href="#addBus">Add Bus</a>
+    <a href="#busList">Bus List</a>
+    <a href="#schedule">Schedule Trip</a>
+</nav>
+
+<div class="container">
+
+    <!-- Add Bus Section -->
+    <div class="card" id="addBus">
+        <h2>Add New Bus</h2>
+        <input type="text" id="busNumber" placeholder="Bus Number">
+        <input type="text" id="busDriver" placeholder="Driver Name">
+        <input type="number" id="busSeats" placeholder="Number of Seats">
+        <button onclick="addBus()">Add Bus</button>
+    </div>
+
+    <!-- Bus List Section -->
+    <div class="card" id="busList">
+        <h2>Registered Buses</h2>
+        <table id="busTable">
+            <tr>
+                <th>Bus Number</th>
+                <th>Driver</th>
+                <th>Seats</th>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Trip Schedule Section -->
+    <div class="card" id="schedule">
+        <h2>Schedule Trip</h2>
+        <select id="selectBus"></select>
+        <input type="text" id="from" placeholder="From">
+        <input type="text" id="to" placeholder="To">
+        <input type="datetime-local" id="time">
+        <button onclick="addTrip()">Schedule Trip</button>
+    </div>
+
+    <!-- Trip List Section -->
+    <div class="card">
+        <h2>Scheduled Trips</h2>
+        <table id="tripTable">
+            <tr>
+                <th>Bus</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date / Time</th>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    function addBus() {
+        let number = document.getElementById("busNumber").value;
+        let driver = document.getElementById("busDriver").value;
+        let seats = document.getElementById("busSeats").value;
+
+        if (number === "" || driver === "" || seats === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        let table = document.getElementById("busTable");
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = number;
+        row.insertCell(1).innerText = driver;
+        row.insertCell(2).innerText = seats;
+
+        document.getElementById("selectBus").innerHTML += 
+            `<option value="${number}">${number} - ${driver}</option>`;
+
+        alert("Bus added successfully!");
+    }
+
+    function addTrip() {
+        let bus = document.getElementById("selectBus").value;
+        let from = document.getElementById("from").value;
+        let to = document.getElementById("to").value;
+        let time = document.getElementById("time").value;
+
+        if (bus === "" || from === "" || to === "" || time === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        let table = document.getElementById("tripTable");
+        let row = table.insertRow();
+        row.insertCell(0).innerText = bus;
+        row.insertCell(1).innerText = from;
+        row.insertCell(2).innerText = to;
+        row.insertCell(3).innerText = time;
+
+        alert("Trip scheduled!");
+    }
+</script>
+
+</body>
+</html>
